@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday 💖</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+}
+
+/* FIRST SCREEN */
+#screen1 h1 {
+  font-size: 3.5rem;
+}
+
+#screen1 p {
+  font-size: 1.4rem;
+  margin: 20px;
+}
+
+button {
+  padding: 15px 40px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 30px;
+  background: #ff4f8b;
+  color: white;
+  cursor: pointer;
+}
+
+/* SECOND SCREEN */
+#screen2 {
+  display: none;
+  position: absolute;
+  inset: 0;
+}
+
+/* FLOATING ITEMS */
+.pop {
+  position: absolute;
+  font-size: 40px;
+  animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(100vh); opacity: 0; }
+  to { transform: translateY(-100vh); opacity: 1; }
+}
+
+/* BEAUTIFUL LINES */
+.line {
+  font-size: 2rem;
+  margin: 15px;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+/* FINAL LOVE TEXT */
+#finalLove {
+  font-size: 3rem;
+  margin-top: 30px;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div id="screen1">
+  <h1>🎉 Happy Birthday 🎉</h1>
+  <p>
+    Today is all about you 💕  
+    Click below to see something special ✨
+  </p>
+  <button onclick="start()">Continue 💖</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div id="screen2">
+  <div class="line" id="line1">🌸 You are the reason smiles feel brighter 🌸</div>
+  <div class="line" id="line2">🦋 Your presence makes everything more beautiful 🦋</div>
+  <div class="line" id="line3">💖 You are loved more than words can say 💖</div>
+
+  <!-- FINAL LINE -->
+  <div id="finalLove">Love you always 💖</div>
+</div>
+
+<script>
+function start() {
+  document.getElementById("screen1").style.display = "none";
+  document.getElementById("screen2").style.display = "block";
+
+  // hearts & butterflies
+  for (let i = 0; i < 30; i++) {
+    let item = document.createElement("div");
+    item.className = "pop";
+    item.innerHTML = Math.random() > 0.5 ? "💖" : "🦋";
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.animationDuration = (3 + Math.random() * 4) + "s";
+    document.body.appendChild(item);
+  }
+
+  // show lines one by one
+  setTimeout(() => document.getElementById("line1").style.opacity = 1, 1000);
+  setTimeout(() => document.getElementById("line2").style.opacity = 1, 2500);
+  setTimeout(() => document.getElementById("line3").style.opacity = 1, 4000);
+  setTimeout(() => document.getElementById("finalLove").style.opacity = 1, 5500);
+}
+</script>
+
+</body>
+</html>
